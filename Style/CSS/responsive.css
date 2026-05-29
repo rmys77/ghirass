@@ -1,0 +1,121 @@
+/* ================= responsive.css ================= */
+
+/* ===== GLOBAL FIX ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== HERO FIX ===== */
+.hero-section,
+.hero-container,
+.hero-left {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== TABLET (max 1024px) ===== */
+@media (max-width: 1024px) {
+  .hero-container {
+    padding: 20px;
+  }
+
+  .support-cards {
+    flex-wrap: wrap;
+  }
+
+  .support-card {
+    width: 48%;
+  }
+}
+
+/* ===== MOBILE (max 768px) ===== */
+@media (max-width: 768px) {
+
+  /* Hero */
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    word-wrap: break-word;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Stats */
+  .stats {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  /* Support Cards */
+  .support-cards {
+    flex-direction: column;
+  }
+
+  .support-card {
+    width: 100%;
+  }
+
+  /* Testimonials */
+  .testimonials-container {
+    flex-direction: column;
+  }
+
+  .testimonial-card {
+    width: 100%;
+  }
+
+  /* Footer */
+  .footer-container {
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+  }
+}
+
+/* ===== SMALL PHONES (max 480px) ===== */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

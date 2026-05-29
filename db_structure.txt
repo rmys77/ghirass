@@ -1,0 +1,86 @@
+Ghiras Academy Database Structure (Text Version)
+1️⃣ classes
+
+id: INT, Primary Key, Auto Increment
+
+name: VARCHAR(50), Class name (e.g., Revert, Beginner)
+
+Relationships:
+
+One class → Many programs
+
+2️⃣ programs
+
+id: INT, Primary Key, Auto Increment
+
+class_id: INT, Foreign Key → classes.id
+
+name: VARCHAR(100), Program name (e.g., Basic Islam)
+
+price: DECIMAL(8,2), Program price in USD
+
+Relationships:
+
+One program → Many courses
+
+Belongs to one class
+
+3️⃣ courses
+
+id: INT, Primary Key, Auto Increment
+
+program_id: INT, Foreign Key → programs.id
+
+day: VARCHAR(20), Day of the course (Monday…Sunday)
+
+time: VARCHAR(50), Time range (e.g., 5:00 PM - 6:00 PM)
+
+max_students: INT, Maximum allowed students
+
+is_available: TINYINT(1), 1 = Open, 0 = Closed/Full
+
+whatsapp_group_link: VARCHAR(255), WhatsApp group invite
+
+Relationships:
+
+Belongs to one program
+
+Many students enroll via enrollments
+
+4️⃣ students
+
+id: INT, Primary Key, Auto Increment
+
+name: VARCHAR(100), Student name
+
+email: VARCHAR(100), Optional
+
+phone: VARCHAR(50), Optional
+
+Relationships:
+
+Can enroll in many courses via enrollments
+
+5️⃣ enrollments
+
+id: INT, Primary Key, Auto Increment
+
+student_id: INT, Foreign Key → students.id
+
+course_id: INT, Foreign Key → courses.id
+
+Relationships:
+
+Many-to-many join table between students and courses
+
+Entity Relationships Summary
+
+classes → programs → courses → enrollments → students
+
+One class can have multiple programs
+
+One program can have multiple courses
+
+One course can have multiple students (via enrollments)
+
+One student can enroll in multiple courses (via enrollments)
